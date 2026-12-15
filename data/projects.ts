@@ -1,5 +1,6 @@
 // 프로젝트 목록 — 이 파일 하나에서 관리합니다.
-// 메인에는 featuredRank 1~6만 노출, /projects 에는 전체 목록을 보여줍니다.
+// 메인에는 featuredRank 1~6인 대표 프로젝트만 노출합니다.
+// /projects 에는 대표 프로젝트를 먼저 보여주고, 나머지는 '그 밖의 프로젝트'로 이어서 보여줍니다.
 // 배열 순서는 GitHub 저장소의 내용량 순입니다 (코드 파일 수 + 문서 파일 수 + README 천 자 단위, 2026-12-15 기준).
 // 새 프로젝트 추가 시: 기존 항목은 유지하고 featuredRank만 조정하세요.
 export type CtaKind = 'service' | 'demo' | 'github';
@@ -91,7 +92,6 @@ export const projects: Project[] = [
     ctaKind: 'demo',
     image: '/projects/v-core.webp',
     imageAlt: 'V-Core 홈 화면 — YouTube URL 입력창과 분석 시작 버튼',
-    featuredRank: 6,
   },
   {
     id: 'ziprec',
@@ -122,6 +122,7 @@ export const projects: Project[] = [
     ctaKind: 'github',
     image: '/projects/photobooth.webp',
     imageAlt: '뚝딱 포토부스 결과물 — 네 가지 복장의 네컷 인화물과 아크릴 사진 키링',
+    featuredRank: 6,
   },
   {
     id: 'ai-top-100',
@@ -158,3 +159,5 @@ export const projects: Project[] = [
 export const featuredProjects = projects
   .filter((p) => p.featuredRank !== undefined)
   .sort((a, b) => (a.featuredRank ?? 0) - (b.featuredRank ?? 0));
+
+export const otherProjects = projects.filter((p) => p.featuredRank === undefined);

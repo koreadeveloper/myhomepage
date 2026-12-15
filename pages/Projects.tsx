@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { projects } from '../data/projects';
+import { featuredProjects, otherProjects } from '../data/projects';
 import { site } from '../data/site';
 import ProjectCard from '../components/ProjectCard';
 
@@ -22,11 +22,23 @@ const Projects: React.FC = () => {
                지금까지 만든 작업의 전체 목록입니다. 카드를 누르면 서비스나 저장소로 이동합니다.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-               {projects.map((project, i) => (
-                  <ProjectCard key={project.id} project={project} className={`reveal reveal-${Math.min(i + 1, 6)}`} />
-               ))}
-            </div>
+            <section aria-labelledby="featured-projects">
+               <h2 id="featured-projects" className="text-xl font-extrabold text-ink dark:text-white tracking-tight mb-5">대표 프로젝트</h2>
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {featuredProjects.map((project, i) => (
+                     <ProjectCard key={project.id} project={project} className={`reveal reveal-${Math.min(i + 1, 6)}`} />
+                  ))}
+               </div>
+            </section>
+
+            <section aria-labelledby="other-projects" className="mt-16">
+               <h2 id="other-projects" className="text-xl font-extrabold text-ink dark:text-white tracking-tight mb-5">그 밖의 프로젝트</h2>
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {otherProjects.map((project) => (
+                     <ProjectCard key={project.id} project={project} />
+                  ))}
+               </div>
+            </section>
          </div>
       </div>
    );
